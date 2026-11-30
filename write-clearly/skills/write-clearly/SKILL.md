@@ -30,10 +30,23 @@ skip the term and say the plain thing.
 Test: could a reader who skipped every section above this one still say what the term refers to? If not,
 define it here or link to where it is defined.
 
-## Headings say what the section covers
+## Titles, headings and summary lines make sense on their own
 
-A heading is the reader's map. Name the subject in plain words: "How the login picks the account to return
-to", not "The origin, and what beats what". Shorthand, wordplay and in-jokes from the work fail as headings.
+Some lines are read alone, before the body or instead of it. That covers the title of any page, document,
+ticket or pull request, a commit or email subject, a heading, the first line of a post or message, a skill
+or tool description, and the name of a session or task. Each one is the reader's map.
+
+- Name the subject or the change in plain words.
+- Use no term coined during the work, even one that the body or a linked doc defines.
+- Leave out shorthand, wordplay and in-jokes from the work.
+
+Test: from the line alone, could someone who has seen none of the work say what the text covers, or what
+changed?
+
+Heading. Before: "The origin, and what beats what". After: "How the login picks the account to return to".
+
+PR title. Before: "a migration that races a reinstall keeps the pair Shopify still accepts". After: "when a
+reinstall stores a token pair mid-migration, keep whichever pair Shopify accepts".
 
 ## Precedence and decision rules are ordered steps
 
