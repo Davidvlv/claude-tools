@@ -5,7 +5,7 @@
     "arriving-at": {"hint":"State the conclusion or the question directly."},
     "at-its-core": {"hint":"State the main point directly."},
     "at-the-end-of-the-day": {"hint":"Cut the opener and state the conclusion."},
-    "because-it-matters": {"hint":"Say the thing without telling the reader it deserves attention."},
+    "because-it-matters": {"hint":"Say the thing without telling the reader it deserves attention.","patterns":["(?<=(?:^|[.!?]\\s+|\\n))That matters(?=[.!,])"]},
     "bumped-into": {"hint":"Write ran into instead."},
     "coming-back-to": {"hint":"Name the idea or word directly without narrating a return to it."},
     "consultant-phrasing": {"aliases":["pressure-test","pressure-tested","pressure-testing","right-size","right-sized","north star","true north","strategic imperative"],"hint":"Use plain words such as test, fit to size, goal or priority.","phraseHints":{"pressure-test":"Use test, check or try to break.","pressure-tested":"Use tested or checked.","pressure-testing":"Use testing or checking.","right-size":"Say the size: shrink, grow or fit it to the need.","right-sized":"Say the size it now has, or what it fits.","north star":"Name the goal.","true north":"Name the goal.","strategic imperative":"Say what must happen and why."}},
@@ -28,7 +28,7 @@
     "i-can-t-stop-thinking-about": {"hint":"Say what you think about it and why."},
     "in-the-same-chest": {"hint":"Name the feeling plainly, such as I felt both."},
     "it-cannot-be-overstated": {"hint":"State the fact and its size."},
-    "it-s-worth-noting-that": {"hint":"Cut the opener and state the fact."},
+    "it-s-worth-noting-that": {"hint":"Cut the opener and state the fact.","aliases":["It's worth noting that","It's important to note that","It is important to note","It is worth noting"]},
     "judging-what-s-interesting-or-not": {"aliases":["the most interesting part","the most interesting thing","the least interesting thing","the least interesting part"],"hint":"Present the thing and let the reader judge it."},
     "landscape": {"patterns":["(?<![\\w-])the (?:[\\w-]+ ){1,2}landscape(?![\\w-])(?! (?:mode|orientation|texture|mesh|tile|scene))","(?<![\\w-])landscape of\\b"],"hint":"Name the actual market, field or set of options."},
     "lean-into": {"hint":"Name the action plainly: commit to, use more of, or step back from.","phraseHints":{"lean into":"Say what you do more of, such as use, commit to or stress.","lean out":"Say what you do less of, or that you step back."}},
@@ -45,7 +45,7 @@
     "nobody-handed": {"hint":"Say what the person built and let the work show its origin."},
     "paradigm-shift": {"hint":"Say what changed, from what to what."},
     "pave-the-way": {"hint":"Say what it makes possible."},
-    "pivotal": {"hint":"Say what the thing does or decides."},
+    "pivotal": {"hint":"Say what the thing does or decides.","aliases":["pivotal","plays a pivotal role","plays a vital role","plays a crucial role"]},
     "pointed-at": {"aliases":["aimed at","aim it at","aiming it at"],"hint":"Say the action: used on, run against, given or sold into."},
     "points": {"aliases":["point the same direction","points the same direction","point in the same direction","pointing in the same direction","points toward","points towards"],"hint":"State the conclusion that follows instead of the direction metaphor."},
     "quietly": {"hint":"Say what happened, or cut the adverb."},
@@ -76,7 +76,7 @@
     "this-is-where-x-comes-in": {"hint":"Say what the tool or idea does here."},
     "throughline": {"hint":"Name the shared idea or theme plainly."},
     "transformative": {"hint":"Say what changes and by how much.","phraseHints":{"game-changing":"Say what changes and by how much.","groundbreaking":"Say what is new and what came before it.","cutting-edge":"Name the technique or version and when it appeared."}},
-    "underscore": {"aliases":["underscoring the importance of","underscores the importance of","underscores the need"],"hint":"State what the fact shows in plain words."},
+    "underscore": {"aliases":["underscoring the importance of","underscores the importance of","underscores the need","underscores the importance","underscored the importance","highlighting the importance","highlights the importance"],"hint":"State what the fact shows in plain words."},
     "unpack": {"aliases":["let's unpack","to unpack this","unpack that"],"hint":"Say what each part is."},
     "useful": {"aliases":["the useful thing","what's useful","the useful part"],"hint":"Cut the label and state the thing itself."},
     "vague-stakes-gesturing": {"aliases":["the question is coming","the conversation is going to happen","the reckoning will come","the reckoning is coming"],"hint":"Name the specific question or event."},
@@ -120,5 +120,13 @@
     "cross-voice-echo": {"off":"Spoken-word only."},
     "sprinkled-disfluency": {"off":"Spoken-word only."}
   },
-  "extra": []
+  "extra": [
+    {"id":"puffery","term":"puffery","category":"Added","aliases":["nestled","rich tapestry","tapestry of","breathtaking","unforgettable","immersive experience","embark on a journey","embark on an adventure","in the heart of","boasts"],"patterns":["(?<![\\w-])vibrant (?:[\\w-]+ )?(?:communit(?:y|ies)|ecosystems?|cultures?|scenes?|cit(?:y|ies)|atmospheres?|energy|nightlife|town|neighbou?rhoods?|hub|world)(?![\\w-])"],"hint":"Name the actual feature, number or detail instead.","phraseHints":{"nestled":"Say where it is, such as beside the river.","rich tapestry":"Name the parts and how they fit.","tapestry of":"Name the parts and how they fit.","breathtaking":"Say what the viewer sees or does.","unforgettable":"Say what happens that sticks.","immersive experience":"Say what the player sees, hears or does.","embark on a journey":"Say what the player does first.","embark on an adventure":"Say what the player does first.","in the heart of":"Say where, such as in the town centre.","boasts":"Write has, and give the number or detail."}},
+    {"id":"significance-inflation","term":"significance inflation","category":"Added","aliases":["marking a pivotal moment","marks a pivotal moment"],"hint":"Say what changed, from what to what."},
+    {"id":"formula-endings","term":"formula endings","category":"Added","aliases":["despite these challenges","future prospects"],"patterns":["(?<![\\w-])in (?:summary|conclusion),"],"hint":"Cut the closer, or state the one conclusion the text has not yet said.","phraseHints":{"despite these challenges":"Say what went wrong and what was done about it.","future prospects":"Say what is planned next, with dates if there are any."}},
+    {"id":"importantly","term":"importantly","category":"Added","aliases":[],"patterns":["(?<![\\w-])importantly,"],"hint":"Cut the opener and state the fact."},
+    {"id":"vague-attribution","term":"vague attribution","category":"Added","aliases":["experts say","many experts","widely regarded as","some critics argue"],"hint":"Name who says it and where, or drop the claim."},
+    {"id":"claude-tics","term":"claude tics","category":"Added","aliases":["genuinely","that's not nothing","you're absolutely right","certainly!","i hope this helps"],"hint":"Cut it and state the point.","phraseHints":{"genuinely":"Cut the adverb, or say how it differs from the usual case.","you're absolutely right":"Say what was wrong and what changes.","certainly!":"Start with the answer.","i hope this helps":"End with the last fact."}},
+    {"id":"overused-words","term":"overused words","category":"Added","aliases":["notably"],"patterns":["(?<![\\w-])(?:showcases|showcased|showcasing)(?![\\w-])","(?<![\\w-])(?:to|will|can|could|would|must|that|which) showcase(?![\\w-])","(?<![\\w-])(?:underscores|underscored|underscoring)\\s+(?:the|that|how|why|what|just|this|its|our|a|an|both)(?![\\w-])","(?<![\\w-])enhanc(?:e|es|ed|ing)\\s+(?:(?:the|your|our|its|their|overall|user|player)\\s+)*(?:experience|engagement|readability|clarity|understanding|efficiency|quality|productivity|functionality|capabilities|security|immersion)(?![\\w-])"],"hint":"Use a plainer verb or adverb, or cut it.","phraseHints":{"notably":"Cut the adverb and state the fact."}}
+  ]
 }

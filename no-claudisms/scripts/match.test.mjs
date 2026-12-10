@@ -187,3 +187,63 @@ test('keepsFacts lets a rewrite drop only the negations inside the flagged phras
   assert.equal(keepsFacts(group, 'It is a feature.'), true);
   assert.equal(keepsFacts(group, 'It is not a feature, and never was.'), false);
 });
+
+test('flags puffery, and leaves vibrant colours and plain places alone', () => {
+  assert.deepEqual(ids('The village is nestled in a valley.'), ['puffery']);
+  assert.deepEqual(ids('A vibrant community of modders.'), ['puffery']);
+  assert.deepEqual(ids('A rich tapestry of quests and a breathtaking view.'), ['puffery', 'puffery']);
+  assert.deepEqual(ids('Embark on a journey in the heart of the forest.'), ['puffery', 'puffery']);
+  assert.deepEqual(ids('The hotel boasts a pool.'), ['puffery']);
+  assert.deepEqual(ids('Set the vibrant colour of the sky to #3af.'), []);
+  assert.deepEqual(ids('The heart of the loop is the tick function.'), []);
+});
+
+test('flags significance inflation and the vital-role aliases', () => {
+  assert.deepEqual(ids('The patch, marking a pivotal moment for the team.'), ['significance-inflation']);
+  assert.deepEqual(ids('Water plays a vital role in the biome.'), ['pivotal']);
+  assert.deepEqual(ids('This system plays a crucial role.'), ['pivotal']);
+  assert.deepEqual(ids('The result underscores the importance of tests.'), ['underscore']);
+  assert.deepEqual(ids('Highlighting the importance of saves.'), ['underscore']);
+  assert.deepEqual(ids('The role names are in the file.'), []);
+});
+
+test('flags formula endings only as openers', () => {
+  assert.deepEqual(ids('In summary, the plan works.'), ['formula-endings']);
+  assert.deepEqual(ids('In conclusion, ship it.'), ['formula-endings']);
+  assert.deepEqual(ids('Despite these challenges, the team shipped.'), ['formula-endings']);
+  assert.deepEqual(ids('The future prospects are unclear.'), ['formula-endings']);
+  assert.deepEqual(ids('The table is in summary view.'), []);
+});
+
+test('flags didactic openers', () => {
+  assert.deepEqual(ids('It is important to note that saves are slow.'), ['it-s-worth-noting-that']);
+  assert.deepEqual(ids('Importantly, the cache is warm.'), ['importantly']);
+  assert.deepEqual(ids('The fix matters importantly to the build.'), []);
+});
+
+test('flags vague attribution', () => {
+  assert.deepEqual(ids('Experts say the genre is dead.'), ['vague-attribution']);
+  assert.deepEqual(ids('Many experts agree. It is widely regarded as a classic.'), ['vague-attribution', 'vague-attribution']);
+  assert.deepEqual(ids('Some critics argue the pacing drags.'), ['vague-attribution']);
+  assert.deepEqual(ids('The expert system says no.'), []);
+});
+
+test('flags Claude tics and the standalone "That matters."', () => {
+  assert.deepEqual(ids('This is genuinely useful.'), ['claude-tics']);
+  assert.deepEqual(ids("You're absolutely right. Certainly! I hope this helps."), ['claude-tics', 'claude-tics', 'claude-tics']);
+  assert.deepEqual(ids("That's not nothing."), ['claude-tics']);
+  assert.deepEqual(ids('It is slow. That matters.'), ['because-it-matters']);
+  assert.deepEqual(ids('The disk has 49 GB free, so that matters most for the cache.'), []);
+  assert.deepEqual(ids('Fix the one change that matters most.'), []);
+});
+
+test('flags overused verbs but not their literal uses', () => {
+  assert.deepEqual(ids('The demo showcases the new combat.'), ['overused-words']);
+  assert.deepEqual(ids('We want to showcase the build.'), ['overused-words']);
+  assert.deepEqual(ids('This underscores that saves are slow.'), ['overused-words']);
+  assert.deepEqual(ids('Notably, the tick is fixed.'), ['overused-words']);
+  assert.deepEqual(ids('The tweak enhances the player experience.'), ['overused-words']);
+  assert.deepEqual(ids("Post it in the Discord's showcase channel."), []);
+  assert.deepEqual(ids('Replace the underscores in file names.'), []);
+  assert.deepEqual(ids('Enhance the image contrast with a filter.'), []);
+});
