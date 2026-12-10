@@ -88,11 +88,15 @@ Models copy the style of the text they are given, and people discount text that 
 three patterns justify an edit on one sighting, in any text:
 
 1. A contrast against something nobody claimed: "not just X, but Y", "it's not X, it's Y", "This doesn't mean
-   X. It means Y." State the point. Keep a contrast only when the reader really believes X.
+   X. It means Y.", "Y rather than X", "less X than Y". State the point. Keep a contrast only when the reader
+   really believes X. Rewording one of these into another is the same pattern: the fix removes the X.
 2. Dashes used to join clauses: em dash (U+2014), en dash (U+2013) or a spaced `--`. Use a period, comma,
    colon or parentheses instead. Leave dashes in code, commands, paths and URLs.
 3. A bold label and a colon on every list item. Remove the bold, or turn the list into prose when the labels
    add nothing. Keep bold for warnings and for terms the reader must find again.
+
+Fix a flagged sentence by restating its fact plainly. Swapping the flagged word for a synonym keeps the shape
+that readers recognise.
 
 ## Revise without changing the content
 

@@ -12,7 +12,7 @@ second justify one only when other patterns are near.
 | One-line closers | "That's the real win.", "Let that sink in.", a row of fragments ("No setup. No config.") | Cut a closer that repeats the paragraph. Merge fragments into one claim. |
 | Sayings that sound deep | "at its core", "the real question is", "X is the language of Y" | Replace the saying with the specific claim. |
 | Arguing with no one | "To be clear, I'm not saying", "A tempting approach would be", "You might think" | Cut the defence unless someone in the thread made the objection. |
-| Chatbot residue | "Great question!", "You're absolutely right", "Certainly!", "I hope this helps", "Let me know if", "Would you like" | Remove the wrapper. Keep the content. |
+| Chatbot residue | "Great question!", "You're absolutely right", "I'm going to gently push back", "Certainly!", "I hope this helps", "Let me know if", "Would you like" | Remove the wrapper. Keep the content. |
 | Inflated significance | "a pivotal moment", "plays a vital role", "reflects a broader shift", "the future looks bright" | Keep the fact. End on the last concrete fact. |
 | Promotional words | "nestled", "vibrant", "breathtaking", "unforgettable", "a testament to", "rich tapestry", "embark on a journey" | Name the concrete thing the word praises, or cut the word. |
 | Formula endings | "In summary", "In conclusion", "Despite these challenges", a closing paragraph on future prospects | End on the last fact the reader needs. |
