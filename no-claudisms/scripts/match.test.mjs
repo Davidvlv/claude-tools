@@ -247,3 +247,10 @@ test('flags overused verbs but not their literal uses', () => {
   assert.deepEqual(ids('Replace the underscores in file names.'), []);
   assert.deepEqual(ids('Enhance the image contrast with a filter.'), []);
 });
+
+test('flags a trailing negative nobody asked about, not a literal not', () => {
+  assert.deepEqual(ids('The fight is a slow climb on a giant, not a brawl.'), ['negative-parallelism']);
+  assert.deepEqual(ids('Each spike ends in one short tour, not a list.'), ['negative-parallelism']);
+  assert.deepEqual(ids('Whether or not it runs, log it.'), []);
+  assert.deepEqual(ids('It is not a toy, so treat it well.'), []);
+});
