@@ -34,7 +34,7 @@ export function loadRules(list = readJson(LIST_FILE), overrides = readJson(OVERR
 }
 
 function phraseKey(s) {
-  return s.toLowerCase().replace(/’/gu, "'").replace(/s+/gu, ' ').trim();
+  return s.toLowerCase().replace(/’/gu, "'").replace(/\s+/gu, ' ').trim();
 }
 
 function readJson(file) {
