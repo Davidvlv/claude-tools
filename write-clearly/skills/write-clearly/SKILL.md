@@ -87,9 +87,11 @@ not a bare `dbid`/`id`. Code identifiers are for finding the code, not for expla
 Models copy the style of the text they are given, and people discount text that reads as generated. These
 three patterns justify an edit on one sighting, in any text:
 
-1. A contrast against something nobody claimed: "not just X, but Y", "it's not X, it's Y", "This doesn't mean
-   X. It means Y.", "Y rather than X", "less X than Y". State the point. Keep a contrast only when the reader
-   really believes X. Rewording one of these into another is the same pattern: the fix removes the X.
+1. A negative nobody asked about: what a thing is not, does not do, or did not happen, when the reader expected
+   no such thing. Its forms include "not just X, but Y", "it's not X, it's Y", "This doesn't mean X. It means
+   Y.", "Y rather than X", "less X than Y", a tail such as "…, not a brawl", and a bare "Nothing is changed."
+   State what the thing is or does. Keep a negative only when the reader would otherwise believe or do X.
+   Rewording one form into another is the same pattern: the fix removes the X.
 2. Dashes used to join clauses: em dash (U+2014), en dash (U+2013) or a spaced `--`. Use a period, comma,
    colon or parentheses instead. Leave dashes in code, commands, paths and URLs.
 3. A bold label and a colon on every list item. Remove the bold, or turn the list into prose when the labels
