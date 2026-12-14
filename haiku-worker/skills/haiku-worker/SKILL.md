@@ -1,11 +1,17 @@
 ---
 name: haiku-worker
-description: Hand one unit of mechanical work to a background Haiku worker and get back only its result. Use for searches, code maps, digests, builds, test and log runs, and edits to a written spec, whenever the work costs more in your own context than the brief does to write. Keep every judgment and decision yourself.
+description: Hand one unit of mechanical work to a background Haiku worker and get back only its result. Use before handing any work to a Haiku worker, and for searches, code maps, log digests, short builds and test runs, and edits to a written spec, whenever the work costs more in your own context than the brief does to write. Keep every judgment and decision yourself.
 ---
 
 # haiku-worker
 
 A Haiku worker is the `haiku-worker` subagent: Haiku with this session's tools, whose own definition says what it may change and how it reports. You keep every judgment: choosing an approach, shaping an interface, ruling on a finding, judging whether a criterion is met, and every choice about how something looks or feels.
+
+## What a worker takes
+
+A worker takes work that ends inside one foreground command: searches, code maps, digests of a log already in a file, builds and test runs that finish within the Bash tool's 10-minute limit, and edits to a written spec.
+
+A run that may outlive one foreground command, such as a long suite, build or test run, is yours. Start it in your own background (`run_in_background: true`) with its output redirected to a log file, wait for it as Wait says, then hand a worker that log to digest. A background command ends with the agent that started it, and a worker returns without waiting for one, so a long run handed to a worker dies unfinished, whatever its brief says about waiting. When a worker reports that its command outlived one foreground call, run that command yourself this way.
 
 ## Start a job
 
@@ -15,21 +21,19 @@ The prompt is the worker's whole brief, because it has none of this conversation
 
 1. the folder to work in;
 2. for an edit: the files it may change, the exact change, any test you wrote that it must not edit, and the test command to run afterwards;
-3. for any other job: the exact question or command, and the output to report;
+3. for any other job: the exact question or command, the output to report, and any limit from your own instructions that its run must keep, such as a memory cap or one process at a time;
 4. for a job started again after an interruption: that the working tree may hold its partial changes, to be continued, not redone.
 
 Put a long spec in a file in your scratchpad or the system temp folder, and name that file in the prompt. Start and stop long-lived servers yourself.
 
 ## Wait
 
-A worker reports only through a notification, which arrives between your tool calls. While a job runs, do the other work your task needs; never make up work to fill a wait.
+A worker, and a background command of your own, reports only through a notification, which arrives between your tool calls. While one runs, do the other work your task needs; never make up work to fill a wait.
 
-When your next step needs a job's result:
+When your next step needs its result:
 
-1. In a `claude -p` session, wait within the turn, because the session ends when its turn ends. Run `node "${CLAUDE_PLUGIN_ROOT}/skills/haiku-worker/wait.mjs" --minutes 2` with the Bash `timeout` at `600000`, and repeat until the notification arrives.
+1. In a `claude -p` session, wait within the turn, because the session ends when its turn ends. Run `node "${CLAUDE_PLUGIN_ROOT}/skills/haiku-worker/wait.mjs" --minutes 2` with the Bash `timeout` at `600000`, and repeat until the notification arrives. For a background command of your own, whose output file stays empty until it ends because its output goes to the log, add `--file <its output file>` and use calls of up to `--minutes 10`; the call returns as soon as any named file is non-empty.
 2. In any other session, end the turn; the notification starts your next one.
-
-The same `wait.mjs` waits for a background Bash command of your own that writes its output file only when it ends: add `--file <its output file>`, in calls of up to `--minutes 10`. It returns as soon as any named file is non-empty.
 
 ## Check the result
 
