@@ -1,10 +1,24 @@
 {
   "name": "haiku-worker",
-  "description": "Hand mechanical work (searches, code maps, digests, builds, test and log runs, edits to a written spec) to a background Haiku subagent that returns only its result, while the main agent keeps every judgment.",
+  "description": "Hand mechanical work (searches, code maps, digests, builds, test and log runs, edits to a written spec) to a background Haiku subagent that returns only its result, while the main agent keeps every judgment. A hook reminds an agent that uses the skill when too much tool output has come into its context since its last Haiku job.",
   "author": {
     "name": "davidvlv",
     "url": "https://github.com/davidvlv"
   },
   "repository": "https://github.com/Davidvlv/claude-tools",
-  "license": "MIT"
+  "license": "MIT",
+  "userConfig": {
+    "alwaysOnAgentTypes": {
+      "type": "string",
+      "title": "Always-on agent types",
+      "description": "Comma-separated subagent types that the reminder hook covers from their first tool call, even when they never load the haiku-worker skill. Example: epic-phase-worker,ship-child.",
+      "default": ""
+    },
+    "budget": {
+      "type": "string",
+      "title": "Reminder budget",
+      "description": "Characters of tool output since the last haiku-worker job after which the hook reminds the agent, and again at each further multiple.",
+      "default": "20000"
+    }
+  }
 }
