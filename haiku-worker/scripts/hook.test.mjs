@@ -77,6 +77,18 @@ test('the main session loading the skill does not turn the hook on for its subag
   assert.deepEqual(outs, [undefined, undefined]);
 });
 
+test('a reminder names the three largest calls since the last haiku-worker job', () => {
+  const cmd = (command, chars) => ({ ...bash(chars), tool_input: { command } });
+  const grep = (pattern, chars) => ({ ...bash(chars), tool_name: 'Grep', tool_input: { pattern } });
+  const { outs } = run(
+    [skill(), cmd('old log', 5000), agent('haiku-worker:haiku-worker'), cmd('cat a.log', 3000), grep('needle', 9000), cmd('ls', 10), cmd('godot   --run\n tests', 6000)],
+    options('', 15000),
+  );
+  const text = outs[6].hookSpecificOutput.additionalContext;
+  assert.match(text, /The largest: Grep `needle` \(9k\), Bash `godot --run tests` \(6k\), Bash `cat a.log` \(3k\)\./u);
+  assert.doesNotMatch(text, /old log|`ls`/u);
+});
+
 test('outputChars adds up every string in the response', () => {
   assert.equal(outputChars('abc'), 3);
   assert.equal(outputChars({ stdout: 'ab', stderr: 'c', interrupted: false, list: ['de', { f: 'g' }] }), 6);

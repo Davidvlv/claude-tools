@@ -9,7 +9,7 @@ An agent that knows the rule still tends to run searches and read logs itself, a
 1. The hook turns on for an agent when that agent loads the `haiku-worker` skill, or from its first tool call when its subagent type is in the `alwaysOnAgentTypes` option. A main session and each subagent are tracked apart, so a session that loads the skill does not turn the hook on for its subagents.
 2. It adds up the characters of the results of `Bash`, `PowerShell`, `Grep`, `Glob`, `TaskOutput` and `Monitor` calls. `Read` results are left out, because reading the code it is about to change is the agent's own work.
 3. Starting a `haiku-worker` subagent sets the total back to zero.
-4. Each time the total passes another multiple of the `budget` option, the hook adds a short reminder to that tool result for the agent to read: the total so far, and which work to hand to Haiku.
+4. Each time the total passes another multiple of the `budget` option, the hook adds a short reminder to that tool result for the agent to read: the total so far, the three calls with the largest output since the last Haiku job, and which work to hand to Haiku.
 
 The hook never blocks a call and never changes an output. It runs on any model.
 

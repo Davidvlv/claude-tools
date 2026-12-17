@@ -13,6 +13,8 @@ const PLUGIN_KEY = 'haiku-worker@claude-tools';
 // Read is left out because it is how the agent reads the code it is about to change.
 const COUNTED_TOOLS = new Set(['Bash', 'PowerShell', 'Grep', 'Glob', 'TaskOutput', 'Monitor']);
 const SKILL_NAMES = new Set(['haiku-worker', 'haiku-worker:haiku-worker']);
+const LARGEST_KEPT = 3;
+const LABEL_CHARS = 60;
 
 export function configDir() {
   return process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
@@ -42,11 +44,22 @@ export function outputChars(value) {
 
 const isHaikuWorkerType = (type) => SKILL_NAMES.has(String(type ?? ''));
 
-export function reminder(total) {
+// Names the call so the agent recognises which of its own commands a worker should have run.
+export function callLabel(tool, toolInput = {}) {
+  const raw = toolInput.command ?? toolInput.pattern ?? toolInput.description ?? toolInput.task_id ?? '';
+  const text = String(raw).replace(/\s+/gu, ' ').trim();
+  const cut = text.length > LABEL_CHARS ? `${text.slice(0, LABEL_CHARS)}…` : text;
+  return cut ? `${tool} \`${cut}\`` : tool;
+}
+
+export function reminder(total, largest = []) {
+  const named = largest.length
+    ? ` The largest: ${largest.map((c) => `${c.label} (${Math.round(c.chars / 1000)}k)`).join(', ')}.`
+    : '';
   return (
-    `haiku-worker: ${total} characters of tool output have come into your context since your last haiku-worker job. ` +
-    'Hand searches, log reads, code maps and test-log digests to background haiku-worker jobs by the haiku-worker skill, ' +
-    'and keep every judgment yourself.'
+    `haiku-worker: ${total} characters of tool output have come into your context since your last haiku-worker job.${named} ` +
+    'Hand every test, build or diagnostic run, log read, multi-file search and code map to background haiku-worker jobs ' +
+    'by the haiku-worker skill, and keep every judgment yourself.'
   );
 }
 
@@ -62,7 +75,7 @@ export function handle(input, { stateDir = defaultStateDir(), logDir = defaultLo
     if (input.agent_type && options.alwaysOnAgentTypes.has(input.agent_type)) trigger = 'agent_type';
     else if (tool === 'Skill' && SKILL_NAMES.has(input.tool_input?.skill)) trigger = 'skill';
     if (!trigger) return undefined;
-    state = { on: true, total: 0, steps: 0 };
+    state = { on: true, total: 0, steps: 0, largest: [] };
     log('on', { trigger });
   }
 
@@ -70,6 +83,7 @@ export function handle(input, { stateDir = defaultStateDir(), logDir = defaultLo
     log('reset', { total: state.total });
     state.total = 0;
     state.steps = 0;
+    state.largest = [];
     writeState(stateDir, key, state);
     return undefined;
   }
@@ -79,14 +93,18 @@ export function handle(input, { stateDir = defaultStateDir(), logDir = defaultLo
     return undefined;
   }
 
-  state.total += outputChars(input.tool_response);
+  const chars = outputChars(input.tool_response);
+  state.total += chars;
+  state.largest = [...state.largest, { label: callLabel(tool, input.tool_input), chars }]
+    .sort((a, b) => b.chars - a.chars)
+    .slice(0, LARGEST_KEPT);
   const steps = Math.floor(state.total / options.budget);
   const remind = steps > state.steps;
   state.steps = steps;
   writeState(stateDir, key, state);
   if (!remind) return undefined;
   log('remind', { total: state.total });
-  return { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: reminder(state.total) } };
+  return { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: reminder(state.total, state.largest) } };
 }
 
 // A subagent's hook gets its parent's session_id, so agent_id separates the agents of one session.
@@ -105,9 +123,10 @@ export function defaultLogDir() {
 function readState(dir, key) {
   try {
     const s = JSON.parse(fs.readFileSync(path.join(dir, `${key}.json`), 'utf8'));
-    return { on: Boolean(s.on), total: Number(s.total) || 0, steps: Number(s.steps) || 0 };
+    const largest = Array.isArray(s.largest) ? s.largest : [];
+    return { on: Boolean(s.on), total: Number(s.total) || 0, steps: Number(s.steps) || 0, largest };
   } catch {
-    return { on: false, total: 0, steps: 0 };
+    return { on: false, total: 0, steps: 0, largest: [] };
   }
 }
 
