@@ -1,23 +1,23 @@
 ---
 name: haiku-worker
-description: Hand mechanical work to background Haiku workers throughout a task, one job per unit and as many jobs as the work has, and get back only their results. Use before handing any work to a Haiku worker, and for every test, build or diagnostic run, log read, search across several files, code map and edit to a written spec. Keep every judgment and decision yourself.
+description: Hand mechanical work to background Haiku workers throughout a task, one job per unit and as many jobs as the work has, and get back only their results. Use before handing any work to a Haiku worker, and for every long test, build or diagnostic run, log read, search across several files, code map and edit to a written spec. Keep every judgment and decision yourself.
 ---
 
 # haiku-worker
 
-A Haiku worker is the `haiku-worker` subagent: Haiku with this session's tools, whose own definition says what it may change and how it reports. Workers do the mechanical work of the whole task, so its output stays out of your context. You keep every judgment: choosing an approach, shaping an interface, ruling on a finding, judging whether a criterion is met, and every choice about how something looks or feels.
+A Haiku worker is the `haiku-worker` subagent: Haiku with shell and file tools, whose own definition says what it may change and how it reports. Workers do the mechanical work of the whole task, so its output stays out of your context. You keep every judgment: choosing an approach, shaping an interface, ruling on a finding, judging whether a criterion is met, and every choice about how something looks or feels.
 
 ## What goes to a worker
 
 Each of these is a job for a worker, every time it comes up in the task:
 
-1. a test, build, lint or diagnostic run that prints more than its summary line;
+1. a test, build, lint or diagnostic run that prints more than about 300 lines;
 2. reading a log, or any other output you did not write;
 3. a search across several files or folders, and a map of code you will read or change next;
 4. reading a file you will not change, to learn a fact from it;
 5. an edit that carries out a change you have written down as a spec.
 
-Run a single `Grep` or `Glob` whose answer decides your next step yourself, and read the files you are about to change yourself.
+Run yourself a single command that prints less, a single `Grep` or `Glob` whose answer decides your next step, and reads of the files you are about to change.
 
 A worker runs only work that ends inside one foreground command, within the Bash tool's 10-minute limit.
 
