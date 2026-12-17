@@ -212,3 +212,12 @@ test('reports unavailable when claude cannot start', async t => {
   assert.equal(code, 1);
   assert.match(stdout.text, /^ADVISOR_UNAVAILABLE: cannot start claude: /);
 });
+
+test('an answer appends its usage to the usage log in the config folder', async t => {
+  const { code, home } = await runFake(t, 'ok');
+  assert.equal(code, 0);
+  const line = JSON.parse(readFileSync(join(home, '.claude', 'claude-tools-usage.jsonl'), 'utf8').trim());
+  assert.equal(line.tool, 'advisor');
+  assert.equal(line.model, 'fable');
+  assert.equal(typeof line.costUsd, 'number');
+});

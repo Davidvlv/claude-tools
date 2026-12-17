@@ -139,6 +139,18 @@ function stopTree(child) {
   } catch { /* Already exited. */ }
 }
 
+// A run made with --no-session-persistence leaves no transcript, so its usage goes to this log for cost audits.
+export function usageLogPath(env = process.env, configDir = env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude')) {
+  return env.CLAUDE_TOOLS_USAGE_LOG || join(configDir, 'claude-tools-usage.jsonl');
+}
+
+export function logUsage(file, { tool, model, usage, costUsd }) {
+  try {
+    mkdirSync(dirname(file), { recursive: true });
+    appendFileSync(file, JSON.stringify({ ts: new Date().toISOString(), tool, model, usage, costUsd }) + '\n');
+  } catch { /* A usage line that cannot be written never fails the run. */ }
+}
+
 export function claudeArgs(model, skillDirs) {
   return [
     '-p', '--model', model, '--system-prompt', system,
@@ -174,7 +186,8 @@ export async function run(argv, dependencies = {}) {
     const sources = skillSources(configDir, options.project);
     const skills = sources.flatMap(source => skillIndex(source.dir, source.prefix));
     const prompt = buildPrompt({ question: options.question, skills, entries });
-    const args = claudeArgs(env.ADVISOR_MODEL || 'fable', sources.map(source => source.dir));
+    const model = env.ADVISOR_MODEL || 'fable';
+    const args = claudeArgs(model, sources.map(source => source.dir));
     child = spawn(dependencies.command || 'claude', [...(dependencies.commandArgs || []), ...args], {
       cwd: options.project, env: { ...env, CLAUDE_CODE_RETRY_WATCHDOG: '0' },
       windowsHide: true, detached: process.platform !== 'win32', stdio: ['pipe', 'pipe', 'pipe']
@@ -217,6 +230,7 @@ export async function run(argv, dependencies = {}) {
     } catch (error) {
       stderr.write(`advisor: decision not logged: ${oneLine(error.message || error)}\n`);
     }
+    logUsage(usageLogPath(env, configDir), { tool: 'advisor', model, usage: spent, costUsd: Number(json.total_cost_usd || 0) });
     stderr.write(`advisor: ${json.duration_ms ?? 0} ms, ${tokensIn} in, ${spent.output_tokens || 0} out, $${Number(json.total_cost_usd || 0).toFixed(4)}\n`);
     return 0;
   } catch (error) {

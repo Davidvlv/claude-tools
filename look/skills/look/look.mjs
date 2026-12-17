@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { spawn, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -170,6 +170,18 @@ export function buildInlineMessage(question, images) {
   return { type: 'user', message: { role: 'user', content } };
 }
 
+// A run made with --no-session-persistence leaves no transcript, so its usage goes to this log for cost audits.
+export function usageLogPath(env = process.env, configDir = env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude')) {
+  return env.CLAUDE_TOOLS_USAGE_LOG || join(configDir, 'claude-tools-usage.jsonl');
+}
+
+export function logUsage(file, { tool, model, usage, costUsd }) {
+  try {
+    mkdirSync(dirname(file), { recursive: true });
+    appendFileSync(file, JSON.stringify({ ts: new Date().toISOString(), tool, model, usage, costUsd }) + '\n');
+  } catch { /* A usage line that cannot be written never fails the run. */ }
+}
+
 // Pulls the tool calls and the final result out of `--output-format stream-json` lines.
 export function parseStream(out) {
   const events = [];
@@ -247,6 +259,7 @@ export async function runClaude({ model = 'sonnet', input = 'inline', images, qu
     if (!parsed || !result) return failed('claude printed output that is not JSON');
     if (result.is_error === true) return failed(text || 'claude reported an error');
     if (!text) return failed('claude returned an empty answer');
+    logUsage(usageLogPath(env), { tool: 'look', model, usage: result.usage || {}, costUsd: Number(result.total_cost_usd || 0) });
     return { text: result.result, usage: result.usage || {}, costUsd: Number(result.total_cost_usd || 0), ms: result.duration_ms ?? 0, toolCalls, error: null };
   } catch (error) {
     return failed(error.message || String(error));
