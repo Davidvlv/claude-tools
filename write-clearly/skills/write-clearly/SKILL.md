@@ -1,6 +1,6 @@
 ---
 name: write-clearly
-description: How to write, revise or review any text a reader opens without context. Covers PR and MR descriptions, commit messages, issue and review comments, Jira, Confluence and wiki pages, READMEs and runbooks, repo markdown, SKILL.md and CLAUDE.md files, memory entries, subagent and session briefs, skill and tool descriptions, and code comments. Use whenever writing or revising any of these, and when reviewing the comments or docs in a diff.
+description: "How to write, revise or review text a reader opens without context: PR and commit messages, issues, docs, READMEs, SKILL.md and CLAUDE.md, briefs, descriptions and code comments. Use whenever writing or reviewing any of these."
 ---
 
 # Write clearly

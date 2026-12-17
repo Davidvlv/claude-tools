@@ -1,6 +1,6 @@
 ---
 name: advisor
-description: Have a separate Fable advisor decide a design or implementation question in place of the person, and get back one choice with its reason. Use for every decision that would otherwise go to the person while they are away or have asked not to be interrupted, and when a skill hands it a choice or ranking to make.
+description: Have a separate Fable advisor decide a design or implementation question in the person's place and return one choice with its reason. Use for every decision meant for the person while they are away or busy, and when a skill hands it a choice.
 ---
 
 # advisor

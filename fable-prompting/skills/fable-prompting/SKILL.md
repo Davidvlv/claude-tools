@@ -1,6 +1,6 @@
 ---
 name: fable-prompting
-description: Prompting techniques for Claude Fable 5 (model id claude-fable-5) and Claude Mythos 5, Anthropic's most autonomous, longest-horizon Claude models. Use whenever writing or tuning a system prompt, CLAUDE.md, SKILL.md, or subagent/workflow prompt that targets Fable; when choosing an effort level (low/medium/high/xhigh/max) for a Fable-backed agent; or when Fable is over-planning, over-verifying, refactoring unasked, asking permission too often, stopping early, padding responses, or fabricating progress on a long run.
+description: Prompting Claude Fable and Mythos. Use when writing or tuning a prompt, CLAUDE.md, SKILL.md or agent brief for Fable, choosing a Fable agent's effort, or when Fable over-plans, over-verifies, stops early or pads.
 ---
 
 # Prompting Claude Fable 5

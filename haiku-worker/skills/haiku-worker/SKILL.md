@@ -1,6 +1,6 @@
 ---
 name: haiku-worker
-description: Hand mechanical work to background Haiku workers throughout a task, one job per unit and as many jobs as the work has, and get back only their results. Use before handing any work to a Haiku worker, and for every long test, build or diagnostic run, log read, search across several files, code map and edit to a written spec. Keep every judgment and decision yourself.
+description: Hand a task's mechanical work to background Haiku workers, one job per unit, and get back only results. Use before any Haiku worker job, and for every long test, build or diagnostic run, log read, multi-file search, code map and edit to a spec.
 ---
 
 # haiku-worker

@@ -1,6 +1,6 @@
 ---
 name: look
-description: Have a screenshot or any other image looked at by separate models, which rate it against your aims and report what looks wrong, so the picture never enters your own context. Use whenever a task needs someone to see an image you captured, to judge how something looks, or to compare a before and after, and before writing a visual criterion or aim.
+description: Have separate models look at a screenshot or image, rate it against your aims and report what looks wrong, so the picture stays out of your context. Use whenever an image needs judging or two looks comparing, and before writing a visual aim.
 ---
 
 # look
