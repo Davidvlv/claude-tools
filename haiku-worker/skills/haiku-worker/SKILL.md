@@ -1,15 +1,25 @@
 ---
 name: haiku-worker
-description: Hand one unit of mechanical work to a background Haiku worker and get back only its result. Use before handing any work to a Haiku worker, and for searches, code maps, log digests, short builds and test runs, and edits to a written spec, whenever the work costs more in your own context than the brief does to write. Keep every judgment and decision yourself.
+description: Hand mechanical work to background Haiku workers throughout a task, one job per unit and as many jobs as the work has, and get back only their results. Use before handing any work to a Haiku worker, and for every test, build or diagnostic run, log read, search across several files, code map and edit to a written spec. Keep every judgment and decision yourself.
 ---
 
 # haiku-worker
 
-A Haiku worker is the `haiku-worker` subagent: Haiku with this session's tools, whose own definition says what it may change and how it reports. You keep every judgment: choosing an approach, shaping an interface, ruling on a finding, judging whether a criterion is met, and every choice about how something looks or feels.
+A Haiku worker is the `haiku-worker` subagent: Haiku with this session's tools, whose own definition says what it may change and how it reports. Workers do the mechanical work of the whole task, so its output stays out of your context. You keep every judgment: choosing an approach, shaping an interface, ruling on a finding, judging whether a criterion is met, and every choice about how something looks or feels.
 
-## What a worker takes
+## What goes to a worker
 
-A worker takes work that ends inside one foreground command: searches, code maps, digests of a log already in a file, builds and test runs that finish within the Bash tool's 10-minute limit, and edits to a written spec.
+Each of these is a job for a worker, every time it comes up in the task:
+
+1. a test, build, lint or diagnostic run that prints more than its summary line;
+2. reading a log, or any other output you did not write;
+3. a search across several files or folders, and a map of code you will read or change next;
+4. reading a file you will not change, to learn a fact from it;
+5. an edit that carries out a change you have written down as a spec.
+
+Run a single `Grep` or `Glob` whose answer decides your next step yourself, and read the files you are about to change yourself.
+
+A worker runs only work that ends inside one foreground command, within the Bash tool's 10-minute limit.
 
 A run that may outlive one foreground command, such as a long suite, build or test run, is yours. Start it in your own background (`run_in_background: true`) with its output redirected to a log file, wait for it as Wait says, then hand a worker that log to digest. A background command ends with the agent that started it, and a worker returns without waiting for one, so a long run handed to a worker dies unfinished, whatever its brief says about waiting. When a worker reports that its command outlived one foreground call, run that command yourself this way.
 

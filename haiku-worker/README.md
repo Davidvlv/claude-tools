@@ -1,6 +1,6 @@
 # haiku-worker
 
-The [`haiku-worker` skill](skills/haiku-worker/SKILL.md) hands one mechanical job, such as a search, a code map, a log digest, a short build or test run, or an edit to a written spec, to a background Haiku subagent that returns only its result. The agent that starts the job keeps every judgment.
+The [`haiku-worker` skill](skills/haiku-worker/SKILL.md) hands the mechanical work of a task to background Haiku subagents, one job per unit, each returning only its result. Its jobs are every test, build or diagnostic run, log read, search across several files, code map, read of a file the agent will not change, and edit to a written spec. The agent that starts the jobs keeps every judgment.
 
 ## The reminder hook
 
